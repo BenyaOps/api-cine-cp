@@ -1,0 +1,27 @@
+# "org" ensures this Service is used with the correct Serverless Framework License Key.
+org: benyaops
+service: cine-api-service
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-1 # O la de tu preferencia
+  environment:
+    DATABASE_URL: ${env:DATABASE_URL}
+
+functions:
+  api:
+    handler: index.handler
+    events:
+      - http:
+          path: /api/premieres
+          method: get
+      - http:
+          path: /api/candystore
+          method: get
+      - http:
+          path: /api/payu/payment
+          method: post
+      - http:
+          path: /api/complete
+          method: post
