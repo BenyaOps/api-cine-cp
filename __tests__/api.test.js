@@ -3,9 +3,7 @@ const request = require('supertest');
 function buildAppWithPrismaMock(prismaMock) {
   jest.resetModules();
 
-  jest.doMock('@prisma/client', () => ({
-    PrismaClient: jest.fn(() => prismaMock),
-  }));
+  
 
   // eslint-disable-next-line global-require
   const { app } = require('../index');

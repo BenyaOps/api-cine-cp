@@ -7,7 +7,7 @@ provider:
   runtime: nodejs18.x
   region: us-east-1 # O la de tu preferencia
   environment:
-    DATABASE_URL: ${env:DATABASE_URL}
+    DATABASE_URL: "postgresql://neondb_owner:npg_5MpucoayHAF8@ep-spring-hat-ajpgkw66-pooler.c-3.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
 
 functions:
   api:
@@ -25,3 +25,11 @@ functions:
       - http:
           path: /api/complete
           method: post
+package:
+  individually: true
+  patterns:
+    - '!node_modules/.prisma/client/libquery_engine-*' # Excluye todos los motores
+    - 'node_modules/.prisma/client/libquery_engine-rhel-*' # Incluye SOLO el de AWS
+    - '!node_modules/@prisma/engines/**' # Excluye motores de desarrollo
+    - '!prisma/**/*.db' # Si tienes DBs locales
+    - '!.env'

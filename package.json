@@ -4,23 +4,26 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "dev": "nodemon index.js",
     "test": "jest"
   },
   "keywords": [],
   "devDependencies": {
+    "@types/node": "^25.3.0",
+    "@types/pg": "^8.16.0",
     "jest": "^30.2.0",
-    "supertest": "^7.2.2"
+    "serverless-esbuild": "^1.57.0",
+    "supertest": "^7.2.2",
+    "tsx": "^4.21.0"
   },
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "@prisma/client": "^7.4.1",
     "cors": "^2.8.6",
     "dotenv": "^17.3.1",
     "express": "^5.2.1",
     "pg": "^8.18.0",
-    "prisma": "^7.4.1",
     "serverless-http": "^4.0.0"
   }
 }

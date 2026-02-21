@@ -1,11 +1,11 @@
 const express = require('express');
 const serverless = require('serverless-http');
-const { PrismaClient } = require('@prisma/client');
-
+const cors = require('cors');
 const app = express();
-const prisma = new PrismaClient();
+const db = require('./db');
 
 app.use(express.json());
+app.use(cors({ origin: true, credentials: true }));
 
 const CANDY_STORE_MOCK = {
   data: [
@@ -174,23 +174,22 @@ app.post('/api/complete', async (req, res) => {
   const { email, nombres, dni, operationDate, transactionId } = req.body;
 
   try {
-    const newTransaction = await prisma.transaction.create({
-      data: {
-        email,
-        name: nombres,
-        dni,
-        transactionId,
-        operationDate: new Date(operationDate)
-      }
-    });
-    res.status(201).json({ message: "Registro completado", data: newTransaction });
+    const insertQuery = `INSERT INTO "Transaction"("transactionId", email, name, dni, "operationDate", createdAt, updatedAt, amount, status)
+      VALUES($1,$2,$3,$4,$5, now(), now(), $6, $7) RETURNING *`;
+    const values = [transactionId, email, nombres, dni, new Date(operationDate), 0, 'PENDING'];
+    const { rows } = await db.query(insertQuery, values);
+    res.status(201).json({ message: "Registro completado", data: rows[0] });
   } catch (error) {
     res.status(500).json({ error: "Error al guardar la transacción" });
   }
 });
+
+app.listen(3000, () => console.log("🔥 API local en puerto 3000"));
 
 // Exportar para Serverless
 module.exports.handler = serverless(app);
 
 // Exportar app para pruebas unitarias
 module.exports.app = app;
+
+

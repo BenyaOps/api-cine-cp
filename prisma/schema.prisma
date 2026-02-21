@@ -1,0 +1,55 @@
+// 1. Configuración del Generador
+generator client {
+  provider      = "prisma-client-js"
+  // Importante para AWS Lambda: 'rhel-openssl-1.0.x' asegura compatibilidad con el runtime de Node en AWS
+  binaryTargets = ["native", "rhel-openssl-1.0.x", "rhel-openssl-3.0.x"]
+}
+
+// 2. Conexión a la Base de Datos (PostgreSQL)
+datasource db {
+  provider = "postgresql"
+}
+
+// --- ENUMS ---
+
+enum TransactionStatus {
+  PENDING
+  COMPLETED
+  SUCCESS
+  FAILED
+}
+
+// --- MODELOS DE DATOS ---
+
+model Premiere {
+  id          Int      @id @default(autoincrement())
+  title       String   @db.VarChar(255)
+  image       String   @db.VarChar(500) // URL de la imagen
+  synopsis    String   @db.Text
+  releaseDate DateTime
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Candy {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?
+  price       Decimal  @db.Decimal(10, 2) // Usamos Decimal para dinero, no Float
+  stock       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Transaction {
+  id            Int                 @id @default(autoincrement())
+  transactionId String              @unique // El ID que devuelve PayU
+  email         String
+  name          String
+  dni           String              @db.VarChar(20)
+  amount        Decimal             @db.Decimal(10, 2)
+  status        TransactionStatus   @default(PENDING)
+  operationDate DateTime            @default(now())
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+}
