@@ -191,3 +191,6 @@ app.post('/api/complete', async (req, res) => {
 
 // Exportar para Serverless
 module.exports.handler = serverless(app);
+
+// Exportar app para pruebas unitarias
+module.exports.app = app;
