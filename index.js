@@ -174,13 +174,13 @@ app.post('/api/complete', async (req, res) => {
   const { email, nombres, dni, operationDate, transactionId } = req.body;
 
   try {
-    const insertQuery = `INSERT INTO "Transaction"("transactionId", email, name, dni, "operationDate", createdAt, updatedAt, amount, status)
+    const insertQuery = `INSERT INTO "Transaction"("transactionId", email, name, dni, "operationDate", "createdAt", "updatedAt", amount, status)
       VALUES($1,$2,$3,$4,$5, now(), now(), $6, $7) RETURNING *`;
     const values = [transactionId, email, nombres, dni, new Date(operationDate), 0, 'PENDING'];
     const { rows } = await db.query(insertQuery, values);
-    res.status(201).json({ message: "Registro completado", data: rows[0] });
+    res.status(201).json({ message: "Registro completado", data: rows[0], code: "0" });
   } catch (error) {
-    res.status(500).json({ error: "Error al guardar la transacción" });
+    res.status(500).json({ error: "Error al guardar la transacción", details: error.message });
   }
 });
 
